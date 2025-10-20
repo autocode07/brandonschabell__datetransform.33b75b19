@@ -19,6 +19,6 @@ def make_date(df: pd.DataFrame, date_field_name: str):
     "Make sure `df[field_name]` is of the right date type."
     field_dtype = df[date_field_name].dtype
     if isinstance(field_dtype, pd.core.dtypes.dtypes.DatetimeTZDtype):
-        field_dtype = np.datetime64
+        pass
     if not np.issubdtype(field_dtype, np.datetime64):
         df[date_field_name] = pd.to_datetime(df[date_field_name], infer_datetime_format=True)

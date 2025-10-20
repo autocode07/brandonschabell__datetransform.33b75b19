@@ -10,8 +10,6 @@ def add_date_features(df: pd.DataFrame, date_field_name: str, time=True, inplace
             'Is_Quarter_End', 'Is_Quarter_Start', 'Is_Year_End', 'Is_Year_Start']
     if time:
         attr = attr + ['Hour', 'Minute', 'Second']
-    for n in attr:
-        df[date_field_name + n.replace('_', '')] = getattr(field.dt, n.lower())
     return df
 
 
